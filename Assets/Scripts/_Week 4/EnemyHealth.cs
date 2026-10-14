@@ -290,8 +290,8 @@ public class EnemyHealth : MonoBehaviour
         // TODO: Check that playerKills is not null.
         // If it exists, call AddKills and give it killReward.
         if (playerKills != null)
-        { 
-        playerKills.AddKills(killReward)
+        {
+            playerKills.AddKills(killReward);
         }
 
     }
