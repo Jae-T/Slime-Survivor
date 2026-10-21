@@ -96,7 +96,7 @@ public class PlayerHealthTouchEffect : MonoBehaviour
         // If debug logs are enabled, print that no effect occurred.
         else
         {
-            if (showDebugLogs = true)
+            if (showDebugLogs == true)
                 Debug.Log("Player touched heal, no effect");
         }
 

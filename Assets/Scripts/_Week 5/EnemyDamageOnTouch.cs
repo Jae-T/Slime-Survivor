@@ -91,8 +91,8 @@ public class EnemyDamageOnTouch : MonoBehaviour
                 // TODO: If debug logs are enabled,
                 // print the new knockback position.
                 if (showDebugLogs == true)
-                { 
-                Debug.Log("Enemy Touched Player, they have been knocked back to " + targetPosition)
+                {
+                    Debug.Log("Enemy Touched Player, they have been knocked back to " + targetPosition);
                 }
 
             }
