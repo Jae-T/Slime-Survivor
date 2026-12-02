@@ -241,6 +241,10 @@ MonoBehaviour:
   onDie:
     m_PersistentCalls:
       m_Calls: []
+  animator: {fileID: -4462681707309959139}
+  useEnemyDeathAnimation: 1
+  enemyDeathAnimationName: Death
+  enemyDeathDelay: 1.2
   enableDebugKeys: 1
   showDebugLogs: 1
   debugDamageKey: 35
@@ -259,7 +263,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDamageOnTouch
   contactDamage: 1
   applyKnockback: 1
-  knockbackDistance: 0.5
+  knockbackDistance: 1.5
   audioSource: {fileID: -745724542126164848}
   hitSound: {fileID: 8300000, guid: 0f5a45f6cc2087f488113e76105a616d, type: 3}
   hitSoundVolume: 1

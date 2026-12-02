@@ -13,6 +13,7 @@ public class PlayerKills : MonoBehaviour
     public TMP_Text killsText;
     public bool useKillsText = true;
     public string killsPrefix = "Kills: ";
+    public string deathsPrefix = "Deaths: ";
 
     [Header("Debug")]
     public bool enableDebugKeys = true;
@@ -113,7 +114,7 @@ public class PlayerKills : MonoBehaviour
 
         // TODO: Update the kills text using killsPrefix
         // and the player's current kills.
-        killsText.text = killsPrefix + currentKills;
+        killsText.text = deathsPrefix + currentKills;
         if (killsText == null)
         {
             return;

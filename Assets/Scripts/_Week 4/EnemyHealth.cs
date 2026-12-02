@@ -44,6 +44,12 @@ public class EnemyHealth : MonoBehaviour
     [Header("Death Event")]
     public UnityEvent onDie;
 
+    [Header("EnemyDeath Animation")]
+    public Animator animator;
+    public bool useEnemyDeathAnimation = true;
+    public string enemyDeathAnimationName = "Death";
+    public float enemyDeathDelay = 1.2f;
+
     [Header("Debug")]
     public bool enableDebugKeys = true;
     public bool showDebugLogs = true;
@@ -88,9 +94,9 @@ public class EnemyHealth : MonoBehaviour
         if (playerExperience == null)
         {
             playerExperience = FindFirstObjectByType<PlayerExperience>();
-            Debug.LogWarning("Player Experience script was not found");
+            //Debug.LogWarning("Player Experience script was not found");
         }
-
+        
 
         // TODO: Check if playerMoney is null.
         // If it is, find the PlayerMoney component in the scene.
@@ -116,6 +122,11 @@ public class EnemyHealth : MonoBehaviour
         if (showDebugLogs == true)
         {
             Debug.Log("EnemyHealth (" + name + "): Started with HP " + currentHP + "/" + maxHP);
+        }
+
+        if (animator == null)
+        {
+            animator = GetComponent<Animator>();
         }
     }
 
@@ -246,6 +257,15 @@ public class EnemyHealth : MonoBehaviour
             Debug.Log("Enemy has died");
         }
 
+        if (useEnemyDeathAnimation == true && animator != null)
+        {
+            animator.Play(enemyDeathAnimationName);
+
+            if (showDebugLogs == true)
+            {
+                Debug.Log("EnemyHealth: Playing death animation: " + enemyDeathAnimationName);
+            }
+        }
 
         // TODO: Call the function that awards the player's rewards.
         AwardRewards();

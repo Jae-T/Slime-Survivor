@@ -41,7 +41,7 @@ public class SingleMeleeAutoAttack : MonoBehaviour
         // If it is, get the SpriteRenderer from this GameObject or its children.
         if (playerSpriteRenderer == null)
         { 
-        playerSpriteRenderer = GetComponent<SpriteRenderer>();
+        playerSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         }
 
 
@@ -81,7 +81,7 @@ public class SingleMeleeAutoAttack : MonoBehaviour
            facingRight = playerSpriteRenderer.flipX == false;
 
         }
-        else
+        if (faceRightByDefault == false)
         {
             // TODO: Set facingRight based on whether the SpriteRenderer is flipped.
            facingRight = playerSpriteRenderer.flipX == true;

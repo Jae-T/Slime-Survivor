@@ -14,6 +14,7 @@ public class PlayerMoney : MonoBehaviour
     public TMP_Text moneyText;
     public bool useMoneyText = true;
     public string moneyPrefix = "Gold: ";
+    public string goldPrefix = "Money: ";
 
     [Header("Debug")]
     public bool enableDebugKeys = true;
@@ -147,7 +148,7 @@ public class PlayerMoney : MonoBehaviour
 
         // TODO: Update the money text using moneyPrefix
         // and the player's current money.
-        moneyText.text = moneyPrefix + currentMoney;
+        moneyText.text = goldPrefix + currentMoney;
 
 
         if (gameOverMoneyText != null)
