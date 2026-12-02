@@ -47,8 +47,8 @@ public class EnemyHealth : MonoBehaviour
     [Header("EnemyDeath Animation")]
     public Animator animator;
     public bool useEnemyDeathAnimation = true;
-    public string enemyDeathAnimationName = "Death";
-    public float enemyDeathDelay = 1.2f;
+    public string enemyDeathAnimationName = "EnemyDeath";
+    public float enemyDeathDelay = 0.45f;
 
     [Header("Debug")]
     public bool enableDebugKeys = true;
@@ -113,6 +113,10 @@ public class EnemyHealth : MonoBehaviour
         playerKills = FindFirstObjectByType<PlayerKills>();
         }
 
+        if (animator == null)
+        {
+            animator = GetComponent<Animator>();
+        }
     }
 
     private void Start()
@@ -124,10 +128,7 @@ public class EnemyHealth : MonoBehaviour
             Debug.Log("EnemyHealth (" + name + "): Started with HP " + currentHP + "/" + maxHP);
         }
 
-        if (animator == null)
-        {
-            animator = GetComponent<Animator>();
-        }
+       
     }
 
     private void Update()
@@ -250,6 +251,16 @@ public class EnemyHealth : MonoBehaviour
         isDead = true;
 
 
+        if (useEnemyDeathAnimation == true && animator != null)
+        {
+            animator.Play(enemyDeathAnimationName);
+
+            if (showDebugLogs == true)
+            {
+                Debug.Log("EnemyHealth: Playing enemy death animation: " + enemyDeathAnimationName);
+            }
+        }
+
         // TODO: If debug logs are enabled,
         // print that the enemy has died.
         if (showDebugLogs == true)
@@ -257,15 +268,6 @@ public class EnemyHealth : MonoBehaviour
             Debug.Log("Enemy has died");
         }
 
-        if (useEnemyDeathAnimation == true && animator != null)
-        {
-            animator.Play(enemyDeathAnimationName);
-
-            if (showDebugLogs == true)
-            {
-                Debug.Log("EnemyHealth: Playing death animation: " + enemyDeathAnimationName);
-            }
-        }
 
         // TODO: Call the function that awards the player's rewards.
         AwardRewards();
@@ -285,9 +287,18 @@ public class EnemyHealth : MonoBehaviour
         {
             onDie.Invoke();
         }
-
+      
         // Remove the enemy from the game.
-        Destroy(gameObject);
+        //Destroy(gameObject);
+
+        if (useEnemyDeathAnimation && animator != null)
+        {
+            Destroy(gameObject, enemyDeathDelay);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
     private void AwardRewards()

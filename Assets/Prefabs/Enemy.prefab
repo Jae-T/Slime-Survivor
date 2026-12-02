@@ -76,7 +76,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -3489491583971613393, guid: efb8c8bfbd2a2a44c86f0580c0285ad2, type: 3}
+  m_Sprite: {fileID: -4553085739386439954, guid: 9526e42a59d7cf747b1e05c1935368ab, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -240,12 +240,24 @@ MonoBehaviour:
   deathSound: {fileID: 0}
   onDie:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   animator: {fileID: -4462681707309959139}
   useEnemyDeathAnimation: 1
-  enemyDeathAnimationName: Death
-  enemyDeathDelay: 1.2
-  enableDebugKeys: 1
+  enemyDeathAnimationName: EnemyDeath
+  enemyDeathDelay: 0.5
+  enableDebugKeys: 0
   showDebugLogs: 1
   debugDamageKey: 35
   debugDamageAmount: 1
